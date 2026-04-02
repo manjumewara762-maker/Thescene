@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500&family=DM+Mono:wght@300;400&family=Jost:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-body: 'Jost', sans-serif;
+
+    /* Warm ground */
+    --warm-deep: 30 30% 6%;
+    --warm-mid: 30 27% 9%;
+    --warm-soft: 30 25% 12%;
+    --warm-lift: 28 24% 15%;
+
+    /* Amber */
+    --amber: 36 80% 55%;
+    --amber-bright: 38 88% 62%;
+    --amber-pale: 38 88% 77%;
+    --amber-dim: 36 80% 55%;
+
+    /* Forest green */
+    --forest: 140 48% 20%;
+    --forest-bright: 140 40% 28%;
+
+    /* Lotus white */
+    --lotus: 36 40% 95%;
+    --lotus-warm: 38 100% 96%;
+
+    /* Cream */
+    --cream: 42 33% 89%;
+    --cream-warm: 38 28% 83%;
+    --cream-dim: 36 16% 65%;
+    --cream-muted: 32 12% 43%;
+
+    /* Copper */
+    --copper: 24 60% 47%;
+
+    /* Shadcn mappings */
+    --background: var(--warm-mid);
+    --foreground: var(--cream);
+    --card: var(--warm-soft);
+    --card-foreground: var(--cream);
+    --popover: var(--warm-soft);
+    --popover-foreground: var(--cream);
+    --primary: var(--amber);
+    --primary-foreground: var(--warm-deep);
+    --secondary: var(--forest);
+    --secondary-foreground: var(--cream);
+    --muted: var(--warm-soft);
+    --muted-foreground: var(--cream-muted);
+    --accent: var(--amber-bright);
+    --accent-foreground: var(--warm-deep);
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 36 80% 55% / 0.15;
+    --input: 36 80% 55% / 0.3;
+    --ring: var(--amber);
+    --radius: 0.5rem;
+
+    --sidebar-background: var(--warm-deep);
+    --sidebar-foreground: var(--cream);
+    --sidebar-primary: var(--amber);
+    --sidebar-primary-foreground: var(--warm-deep);
+    --sidebar-accent: var(--warm-soft);
+    --sidebar-accent-foreground: var(--cream);
+    --sidebar-border: 36 80% 55% / 0.1;
+    --sidebar-ring: var(--amber);
+
+    /* Scene mode */
+    --scene-mode: 'day';
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: hsl(var(--warm-mid));
+    color: hsl(var(--cream));
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-mono-scene {
+    font-family: var(--font-mono);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .text-scene-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+  }
+
+  .text-scene-label-wide {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+  }
+
+  /* Diamond grid */
+  .diamond-grid {
+    background-image:
+      linear-gradient(45deg, rgba(232,160,48,0.06) 1px, transparent 1px),
+      linear-gradient(-45deg, rgba(232,160,48,0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .diamond-grid-strong {
+    background-image:
+      linear-gradient(45deg, rgba(232,160,48,0.08) 1px, transparent 1px),
+      linear-gradient(-45deg, rgba(232,160,48,0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Pod glass */
+  .pod-glass {
+    background: rgba(26,18,8,0.78);
+    backdrop-filter: blur(32px) saturate(1.5);
+    -webkit-backdrop-filter: blur(32px) saturate(1.5);
+    border: 1px solid rgba(232,160,48,0.2);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5),
+                inset 0 0 60px rgba(232,160,48,0.03),
+                inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+
+  /* Glow system */
+  .glow-amber {
+    box-shadow: 0 0 8px rgba(232,160,48,0.75),
+                0 0 22px rgba(232,160,48,0.4),
+                0 0 55px rgba(232,160,48,0.15);
+  }
+
+  .glow-amber-text {
+    text-shadow: 0 0 16px rgba(232,160,48,0.7);
+  }
+
+  .glow-lotus {
+    box-shadow: 0 0 10px rgba(248,244,236,0.8),
+                0 0 28px rgba(248,244,236,0.35),
+                0 0 65px rgba(248,244,236,0.12);
+  }
+
+  .glow-forest {
+    box-shadow: 0 0 10px rgba(26,74,36,0.6),
+                0 0 25px rgba(42,96,53,0.3);
+  }
+
+  /* Shimmer */
+  .shimmer-amber {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-amber::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(248,212,144,0.18) 50%, transparent 70%);
+    background-size: 200% 100%;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .shimmer-amber:hover::after {
+    opacity: 1;
+    animation: shimmerAmber 0.65s ease forwards;
+  }
+
+  @keyframes shimmerAmber {
+    from { background-position: -100% 0; }
+    to { background-position: 200% 0; }
+  }
+
+  /* Amber gradient */
+  .bg-amber-grad {
+    background: linear-gradient(135deg, #A06820 0%, #E8A030 28%, #F4B848 55%, #F8D490 78%, #C07820 100%);
+  }
+
+  /* Lotus float */
+  .lotus-float {
+    position: absolute;
+    opacity: 0.07;
+    animation: lotusFloat 16s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .lotus-float:nth-child(2) { animation-delay: -5s; animation-duration: 20s; }
+  .lotus-float:nth-child(3) { animation-delay: -11s; animation-duration: 26s; }
+
+  @keyframes lotusFloat {
+    0%,100% { transform: translateY(0) rotate(0deg); opacity: 0.06; }
+    33% { transform: translateY(-22px) rotate(5deg); opacity: 0.12; }
+    66% { transform: translateY(-10px) rotate(-3deg); opacity: 0.07; }
+  }
+
+  /* Lotus draw */
+  .lotus-draw {
+    stroke-dasharray: 800;
+    stroke-dashoffset: 800;
+    animation: lotusDraw 2.2s ease forwards;
+    animation-delay: 0.8s;
+  }
+  @keyframes lotusDraw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* Ken Burns */
+  .ken-burns {
+    animation: kenBurns 9s ease-out forwards;
+  }
+  @keyframes kenBurns {
+    from { transform: scale(1.12); }
+    to { transform: scale(1.0); }
+  }
+
+  /* Amber pulse */
+  .amber-pulse {
+    animation: amberPulse 7s ease-in-out infinite;
+  }
+  @keyframes amberPulse {
+    0%, 100% { opacity: 0.10; }
+    50% { opacity: 0.22; }
+  }
+
+  /* Marquee */
+  .marquee-track {
+    animation: marquee 38s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Noise grain */
+  .noise-grain::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.70' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.028;
+    pointer-events: none;
+    z-index: 9997;
+    mix-blend-mode: overlay;
+  }
+}
